@@ -9,7 +9,7 @@ publish = false
 
 [dependencies]
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # Same versions Tauri already pulls in, so no new copies in the tree.
 sha2 = "0.11.1"
 # Same version Tauri already pulls in. Parsing only.

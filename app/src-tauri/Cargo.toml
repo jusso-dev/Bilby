@@ -15,7 +15,7 @@ tauri-build = { version = "2.7.4", features = [] }
 bilby-core = { path = "../../crates/bilby-core" }
 tauri = { version = "2.12.5", features = [] }
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 # local-offset: "Last check at 9:41 am" in the local time zone.
 time = { version = "0.3.55", default-features = false, features = ["std", "local-offset"] }
 askama = { version = "0.16.1", default-features = false, features = ["derive", "std"] }

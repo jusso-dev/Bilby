@@ -14,6 +14,11 @@ ignore = [
   # Tauri's Linux webview stack. Bilby ships no Linux app and it's a build-time
   # proc macro. Review 09-05-2027 or when Tauri moves off gtk 0.18.
   { id = "RUSTSEC-2024-0370", reason = "Linux-only gtk proc macro via tauri; no Linux app shipped" },
+  # chrono is unmaintained (no patched version). It's in Cargo.lock only because
+  # serde_with (via tauri-utils) names it in weak `chrono_0_4?/...` features;
+  # nothing enables it, so it's never compiled (`cargo tree -i chrono` is empty).
+  # Review 09-06-2027 or when serde_with/tauri-utils drop it.
+  { id = "RUSTSEC-2026-0543", reason = "chrono locked via serde_with weak feature but never built" },
   # RUSTSEC-2024-0429 (glib unsound) is only in .cargo/audit.toml: cargo-deny
   # doesn't report unsound advisories by default.
 ]
