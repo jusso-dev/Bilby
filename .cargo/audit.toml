@@ -4,4 +4,5 @@
 ignore = [
   "RUSTSEC-2024-0370", # proc-macro-error unmaintained, Linux-only gtk via tauri. Review 09-05-2027.
   "RUSTSEC-2024-0429", # glib unsound VariantStrIter, Linux-only gtk via tauri. Review 09-05-2027.
+  "RUSTSEC-2026-0543", # chrono unmaintained, locked but never built (serde_with weak feature via tauri-utils). Review 09-06-2027.
 ]
