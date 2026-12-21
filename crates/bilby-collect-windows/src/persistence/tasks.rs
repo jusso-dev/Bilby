@@ -40,7 +40,7 @@ fn int_variant(i: i32) -> VARIANT {
 fn get_bstr(f: impl FnOnce(*mut BSTR) -> windows::core::Result<()>) -> Option<String> {
     let mut b = BSTR::new();
     f(&raw mut b).ok()?;
-    let s = b.to_string();
+    let s = b.display().to_string();
     (!s.is_empty()).then_some(s)
 }
 
@@ -107,7 +107,7 @@ fn read_task(
     // interface owned by this scope, writing only into locals or
     // out-parameters we own. None changes the task.
     // SAFETY: see above.
-    let path = unsafe { task.Path() }.ok()?.to_string();
+    let path = unsafe { task.Path() }.ok()?.display().to_string();
     // SAFETY: see above.
     let enabled = unsafe { task.Enabled() }.is_ok_and(VARIANT_BOOL::as_bool);
     // SAFETY: see above.
