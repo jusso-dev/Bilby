@@ -23,7 +23,8 @@ time = { version = "0.3.55", default-features = false, features = ["std"] }
 ureq = { version = "3.5.1", default-features = false, features = ["rustls"] }
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62.2", default-features = false, features = [
+windows = { version = "0.101.0", default-features = false, features = [
+  "std",
   "Win32_Foundation",
   "Win32_Security_Credentials", # CredReadW / CredWriteW, generic credential "Bilby/VirusTotal"
 ] }
